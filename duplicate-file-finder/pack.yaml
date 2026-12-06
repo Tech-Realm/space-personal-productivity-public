@@ -1,0 +1,31 @@
+name: duplicate-file-finder
+version: 1.0.0
+category: personal-productivity
+summary: "Find duplicate files (same content) across folders and see how much space removing them would free"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: duplicate-file-finder
+outcome: "Groups of identical files (size then SHA-256), with the wasted bytes per group and in total; a keep-first suggestion, no deletion."
+inputs: "one or more folders"
+tools: [python3]
+compute: own
+domain_knowledge: "Content hashing: group by size first, then hash only same-size files (fast)."
+verification: L2
+evidence: "outcome/results.json (run r_705747b72b, route local-python, 2026-12-04; 1 checks passed)"
+reliability: "3/3"
+cost: "measured: ~0.05s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/dupes.py ~/Pictures --min-size 1024"
+    needs: {tools: [python3], env: []}
+    note: "stdlib Python; your files never leave the machine"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

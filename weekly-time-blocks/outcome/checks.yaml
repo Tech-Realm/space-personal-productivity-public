@@ -1,0 +1,9 @@
+checks:
+  - name: plan
+    run: "python3 code/plan.py outcome/fixtures/tasks.csv outcome/fixtures/busy.csv 2026-12-07 --hours 9-17 --buffer 1 --ics out/week.ics"
+    expect_regex: "DOES NOT FIT Big migration: \\d+\\.\\dh left[\\s\\S]*Mon 12-07 09:00-11:00 Write proposal\\nMon 12-07 12:00-16:00 Write proposal\\n"
+  - name: ics
+    run: "grep -c BEGIN:VEVENT out/week.ics"
+    expect_regex: "^[3-9]|^\\d\\d"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

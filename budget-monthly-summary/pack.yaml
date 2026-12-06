@@ -1,0 +1,31 @@
+name: budget-monthly-summary
+version: 1.0.0
+category: personal-productivity
+summary: "Turn a bank CSV export into a monthly budget summary by category with budget-vs-actual"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: personal-budget-summary
+outcome: "A month-by-category table (income, spending per category, net) from a bank CSV, using simple keyword rules, with overspend against a budget file flagged."
+inputs: "bank CSV (date,description,amount), rules CSV (keyword,category), optional budget CSV (category,monthly)"
+tools: [python3]
+compute: own
+domain_knowledge: "Envelope/category budgeting; negative amounts are spending."
+verification: L2
+evidence: "outcome/results.json (run r_a1ae47ae51, route local-python, 2026-12-04; 1 checks passed)"
+reliability: "3/3"
+cost: "measured: ~0.07s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/budget.py tx.csv rules.csv --budget budget.csv"
+    needs: {tools: [python3], env: []}
+    note: "stdlib Python; your files never leave the machine"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

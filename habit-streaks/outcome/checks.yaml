@@ -1,0 +1,6 @@
+checks:
+  - name: streaks
+    run: "python3 code/habits.py outcome/fixtures/log.csv outcome/fixtures/habits.csv --today 2026-12-04 | tr '\\n' ';'"
+    expect_regex: "read +current=3 longest=5 last28=\\d+%;gym +current=5 longest=5 last28=\\d+%;"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

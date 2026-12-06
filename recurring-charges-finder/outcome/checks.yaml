@@ -1,0 +1,6 @@
+checks:
+  - name: detects
+    run: "python3 code/recurring.py outcome/fixtures/tx.csv"
+    expect_regex: "GYM CLUB +monthly[\\s\\S]*NETFLIX.COM +monthly +last 17\\.99 .*PRICE UP 15\\.49 -> 17\\.99[\\s\\S]*recurring=3"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

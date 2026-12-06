@@ -1,0 +1,6 @@
+checks:
+  - name: selftest
+    run: "python3 code/organize.py --selftest | tr '\\n' ' '"
+    expect_regex: "dry_run_unchanged=True placed=\\['archives/\\d{4}/c\\.zip', 'documents/2023/a\\.pdf', 'images/\\d{4}/b\\.jpg', 'other/\\d{4}/notes'\\] undone=True"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

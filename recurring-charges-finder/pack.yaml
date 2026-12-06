@@ -1,0 +1,31 @@
+name: recurring-charges-finder
+version: 1.0.0
+category: personal-productivity
+summary: "Find subscriptions and other recurring charges in a bank CSV, with price changes and yearly cost"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: subscription-finder
+outcome: "A list of merchants charged on a regular cadence (monthly/weekly/yearly), their usual amount, yearly cost, and any price increase, so unused subscriptions can be cancelled."
+inputs: "bank CSV (date,description,amount)"
+tools: [python3]
+compute: own
+domain_knowledge: "Recurring = same normalised merchant, >= 3 charges, gaps within +-5 days of 7/30/365."
+verification: L2
+evidence: "outcome/results.json (run r_90cf7438b1, route local-python, 2026-12-04; 1 checks passed)"
+reliability: "2/3"
+cost: "measured: ~0.05s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/recurring.py tx.csv"
+    needs: {tools: [python3], env: []}
+    note: "stdlib Python; your files never leave the machine"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

@@ -1,0 +1,6 @@
+checks:
+  - name: selftest
+    run: "python3 code/dupes.py --selftest"
+    expect_regex: "groups=2 wasted_bytes=250"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

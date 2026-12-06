@@ -1,0 +1,4 @@
+task,hours,deadline,priority
+Write proposal,6,2026-12-08,3
+Review PRs,2,,2
+Big migration,40,2026-12-11,1

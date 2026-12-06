@@ -1,0 +1,31 @@
+name: habit-streaks
+version: 1.0.0
+category: personal-productivity
+summary: "Summarise a habit log into current and longest streaks and a 4-week completion rate per habit"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: habit-tracker-summary
+outcome: "Per habit: current streak, longest streak, completion % over the last 28 days (respecting each habit's target days), from a simple date,habit log."
+inputs: "log CSV (date,habit) + habits CSV (habit,days e.g. daily or mon,wed,fri)"
+tools: [python3]
+compute: own
+domain_knowledge: "Streak = consecutive scheduled days completed; non-scheduled days don't break it."
+verification: L2
+evidence: "outcome/results.json (run r_c2c87a0cc5, route local-python, 2026-12-04; 1 checks passed)"
+reliability: "2/3"
+cost: "measured: ~0.08s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/habits.py log.csv habits.csv"
+    needs: {tools: [python3], env: []}
+    note: "stdlib Python; your files never leave the machine"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

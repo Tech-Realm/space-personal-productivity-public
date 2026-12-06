@@ -1,0 +1,6 @@
+checks:
+  - name: october
+    run: "python3 code/budget.py outcome/fixtures/tx.csv outcome/fixtures/rules.csv --budget outcome/fixtures/budget.csv"
+    expect_regex: "== 2026-10 net 2796\\.41[\\s\\S]*groceries +-95\\.40 OVER budget 90\\.00[\\s\\S]*uncategorised +-4\\.50"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."
