@@ -1,0 +1,44 @@
+name: personal-productivity-toolkit
+version: 1.0.0
+category: personal-tools
+summary: "5 small personal productivity tools in one pack, each with its own spec, fixture and check: budget-monthly-summary, duplicate-file-finder, habit-streaks, recurring-charges-finder, weekly-time-blocks."
+featured: false
+tier: useful
+saves: "Looking for and vetting 5 separate small packs: one install, one set of checks."
+insight: "Each tool is small on its own; together, with fixtures and checks, they cover the routine personal productivity jobs an agent otherwise rewrites each time."
+needs:
+  env: []
+  tools: ["python3"]
+tested_with: ["claude-fable-5-2"]
+license: MIT
+rights: "Our own spec and code (TechRealm), MIT."
+status: tested
+proven: true
+public_candidate: true
+keys_required: none
+routes:
+  - id: local
+    cost: free
+    needs: {env: [], tools: ["python3"]}
+    description: "Runs on your own machine with the tools listed"
+    note: "cost: USD 0"
+level: L0
+outcome_id: "personal-productivity-toolkit"
+outcome: "Any of 5 personal productivity jobs done by a checked tool, see spec/SPEC.md for the list."
+inputs: "see spec/SPEC.md Steps"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+evidence: "examples/ + outcome/EVIDENCE.md"
+compatibility: "macOS and Linux; Python 3.9+"
+paid_required: false
+own_route: local
+authored_by: agent:packs
+permissions:
+  network: "none"
+  paths: "the files you pass and each tool's own output folder"
+  keys: "none"
+  side_effects: "none"
+rubric:
+  - "Each tool's result is correct on a file of your own."
+replaces: ["personal-productivity-public/budget-monthly-summary", "personal-productivity-public/duplicate-file-finder", "personal-productivity-public/habit-streaks", "personal-productivity-public/recurring-charges-finder", "personal-productivity-public/weekly-time-blocks"]

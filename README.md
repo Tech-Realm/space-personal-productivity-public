@@ -9,12 +9,13 @@
 
 | Pack | Version | Summary | Keys (env names) | Checks |
 |---|---|---|---|---|
-| [budget-monthly-summary](budget-monthly-summary/) | 1.0.0 | Turn a bank CSV export into a monthly budget summary by category with budget-vs-actual | - | L2 test-verified · 1/1 via local-python · reliability 9/9 |
 | [downloads-organizer](downloads-organizer/) | 1.0.0 | Sort a messy folder (like Downloads) into type and year folders with a dry-run plan first and an undo log | - | L2 test-verified · 1/1 via local-python · reliability 9/9 |
-| [duplicate-file-finder](duplicate-file-finder/) | 1.0.0 | Find duplicate files (same content) across folders and see how much space removing them would free | - | L2 test-verified · 1/1 via local-python · reliability 9/9 |
-| [habit-streaks](habit-streaks/) | 1.0.0 | Summarise a habit log into current and longest streaks and a 4-week completion rate per habit | - | L2 test-verified · 1/1 via local-python · reliability 8/9 |
-| [recurring-charges-finder](recurring-charges-finder/) | 1.0.0 | Find subscriptions and other recurring charges in a bank CSV, with price changes and yearly cost | - | L2 test-verified · 1/1 via local-python · reliability 8/9 |
-| [weekly-time-blocks](weekly-time-blocks/) | 1.0.0 | Turn a task list with estimates and deadlines into a week of calendar time blocks around existing meetings | - | L2 test-verified · 2/2 via local-python · reliability 9/9 |
+
+### personal-tools
+
+| Pack | Version | Summary | Keys (env names) | Checks |
+|---|---|---|---|---|
+| [personal-productivity-toolkit](personal-productivity-toolkit/) | 1.0.0 | 5 small personal productivity tools in one pack, each with its own spec, fixture and check: budget-monthly-summary, duplicate-file-finder, habit-streaks, recurring-charges-finder, weekly-time-blocks. | - | L1 executed · 6/6 via local · reliability 1/1 |
 
 Keys this space uses (names only; values stay in each user's vault): none
 

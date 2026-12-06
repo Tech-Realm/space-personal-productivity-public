@@ -1,0 +1,9 @@
+checks:
+  - {"name": "budget-monthly-summary.october", "run": "cd tools/budget-monthly-summary && { python3 code/budget.py outcome/fixtures/tx.csv outcome/fixtures/rules.csv --budget outcome/fixtures/budget.csv ; }", "expect_regex": "== 2026-10 net 2796\\.41[\\s\\S]*groceries +-95\\.40 OVER budget 90\\.00[\\s\\S]*uncategorised +-4\\.50"}
+  - {"name": "duplicate-file-finder.selftest", "run": "cd tools/duplicate-file-finder && { python3 code/dupes.py --selftest ; }", "expect_regex": "groups=2 wasted_bytes=250"}
+  - {"name": "habit-streaks.streaks", "run": "cd tools/habit-streaks && { python3 code/habits.py outcome/fixtures/log.csv outcome/fixtures/habits.csv --today 2026-12-04 | tr '\\n' ';' ; }", "expect_regex": "read +current=3 longest=5 last28=\\d+%;gym +current=5 longest=5 last28=\\d+%;"}
+  - {"name": "recurring-charges-finder.detects", "run": "cd tools/recurring-charges-finder && { python3 code/recurring.py outcome/fixtures/tx.csv ; }", "expect_regex": "GYM CLUB +monthly[\\s\\S]*NETFLIX.COM +monthly +last 17\\.99 .*PRICE UP 15\\.49 -> 17\\.99[\\s\\S]*recurring=3"}
+  - {"name": "weekly-time-blocks.plan", "run": "cd tools/weekly-time-blocks && { python3 code/plan.py outcome/fixtures/tasks.csv outcome/fixtures/busy.csv 2026-12-07 --hours 9-17 --buffer 1 --ics out/week.ics ; }", "expect_regex": "DOES NOT FIT Big migration: \\d+\\.\\dh left[\\s\\S]*Mon 12-07 09:00-11:00 Write proposal\\nMon 12-07 12:00-16:00 Write proposal\\n"}
+  - {"name": "weekly-time-blocks.ics", "run": "cd tools/weekly-time-blocks && { grep -c BEGIN:VEVENT out/week.ics ; }", "expect_regex": "^[3-9]|^\\d\\d"}
+rubric:
+  - "Each tool's result is correct on a file of your own."
